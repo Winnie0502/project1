@@ -1,97 +1,77 @@
-# A childhood, with a stranger
+# A Childhood, with a Stranger (Project 1)
 
-ARTD6232 Creative Technologies, Project 1 (networked presence). Yi Han, 38188163, MSc Creative Technologies, Winchester School of Art, 2026.
+**Jiawanning Li**, made together with **Yi Han**
 
-Two strangers each hold a feeling in their hand. Round by round, their two feelings pick a page of a childhood picture book that neither of them lived. The book ends with a memory bank of the pages they wrote together.
+**Demo video:** [Watch the video](docs/p1_final_video_58s.mp4)
 
-Live (two players, same room name): `https://43-165-7-157.sslip.io/?room=yourname`
-Video (60 s): https://af3333hy.github.io/creattech_websites/assets/video/ct1_p1_final_60s.mp4
-The same video is in this repository: [docs/p1_final_video_58s.mp4](docs/p1_final_video_58s.mp4)
-Mini pictorial (two A3 spreads, PDF): [docs/P1_mini_pictorial.pdf](docs/P1_mini_pictorial.pdf)
-Blog for this project (week 5): [docs/blog_week05_project1.pdf](docs/blog_week05_project1.pdf)
-Portfolio page: https://af3333hy.github.io/creattech_websites/ (Creative Tech 1 > Projects)
-Single player test: add `&solo=1`. Skip the opening book: add `&skip=1`.
+**Try it online:** https://43-165-7-157.sslip.io/?room=yourname (two people open the same link)
 
-## Pictures
+## Short note
 
-The opening book:
+A Childhood, with a Stranger is a picture book for two players on two computers. In each round, they play rock paper scissors in front of the webcam. The winner is happy, the loser is sad, and a draw is calm. The two feelings open one page of a childhood story. After four rounds, the pages become one book. We used p5.js, ml5.js and Socket.io. Yi Han had the idea and wrote the code. I drew four whole scenes and one background in Procreate, wrote the dialogue for three scenes, and suggested changes after testing. Next, I would draw more scenes, so every game is different.
 
-![Opening book](docs/ct1_p1_final_opening_book.png)
+## Who did what
 
-One round, two hands:
+| Person | Work |
+|---|---|
+| **Jiawanning Li (me)** | Drew four whole scenes, with the characters and the backgrounds: picnic, pond, fridge and curtain. Drew the background of the handstand scene, and changed the pose of Yi Han's characters. Edited the background of the "girl leaves" scene in Procreate. Wrote the dialogue for the picnic, pond and swing scenes. Suggested changes after we tested the project. Explained why we chose childhood in the crit. |
+| **Yi Han** | The idea, the early story and the rules. The code and the server. The faces, the hand icons, the characters in the handstand scene, and the other scenes. The rest of the text. |
+| **Both of us** | What happens in each scene, testing each version, and the demo video. |
 
-![A round](docs/ct1_w6_p1_v7_rps_round.png)
+I also drew the backgrounds for four more scenes: bubbles, doll, telegraph pole, and a boy running after a truck. Yi Han drew the characters in them. These four pictures are not in the final version.
 
-The memory book at the end:
-
-![Memory book](docs/ct1_p1_final_memory_book.png)
-
-Leave a memory:
-
-![Leave a memory](docs/ct1_p1_final_leave_memory.png)
-
-The end page:
-
-![End page](docs/ct1_p1_final_end_page.png)
-
-Two players, two laptops (10 December 2026):
-
-![Two players](docs/2026-12-10_two_players_two_laptops.jpg)
-
-A hand in front of the webcam:
-
-![A hand at the webcam](docs/2026-12-10_hand_at_webcam.jpg)
-
-Typing one memory at the end:
-
-![Typing a memory](docs/2026-12-10_typing_a_memory.jpg)
-
-A clip of the two of us playing with our hands (not edited): [docs/2026-12-10_two_players_hands_at_webcam.mp4](docs/2026-12-10_two_players_hands_at_webcam.mp4)
-
-## In 100 words
-
-A childhood, with a stranger is a two-player picture book. Two strangers each show one hand to the webcam; ml5 reads it as a feeling, a Socket.io server pairs the two feelings, and together they open one page of a childhood that neither of them lived: hand-drawn pixel silhouettes with a caption. After three rounds the pages are bound into a book. Childhood is not found, it is co-written in the present by two people out of shadows. After the crit I added a last page where the player leaves one memory of their own, so the next two strangers find a story that is partly theirs.
+This repository is based on Yi Han's original repository: https://github.com/af3333Hy/childhood-with-a-stranger
 
 ## How it works
 
-1. Opening picture book (41 s): eight childhood objects turn to coloured sand, the book tilts, a hand turns four pages, three questions.
-2. Each round: a countdown, then the webcam reads one hand gesture with ml5 handPose (rock = calm, scissors = sad, paper = happy, and an L shape = surprised). The gesture is held 0.45 s before it counts.
-3. Both feelings go to the server. The server waits for the pair and sends `both` back to the two browsers.
-4. The pair of feelings selects one of 16 pre-written pages: the other player's face fades in, then a silhouette scene with a caption.
-5. Three rounds, then the pages are assembled into a four-frame strip, a book flips through them, and the player chooses again (V sign) or stay (open hand).
+1. A picture book opens. It shows things from childhood and asks three questions.
+2. Each player chooses a boy or a girl.
+3. There are four rounds: summer, blackout, picnic and moving house. In each round, both players show rock, paper or scissors to the webcam.
+4. ml5.js finds the hand in the webcam picture. The code counts the fingers and knows which hand it is.
+5. The server waits for both hands. Then it sends the result to both computers, so the two screens show the same page.
+6. At the end, the four pages become a book. The players can play again, or leave one memory of their own.
 
-## Stack
+## How to run it
 
-- `public/sketch_v6.js` - p5.js, the whole flow as a state machine (opening, rps, reveal, scene, strip, ending), timing constants at the top, Web Audio sound effects synthesised in code.
-- `server.js` - Express + Socket.io, about 40 lines of room logic: first to join is the boy, second is the girl, the server collects both gestures per round and relays `pause` and `bookskip` so both screens stay in step.
-- `public/lines.json` - every sentence on screen.
-- `public/ml5.min.js` - ml5 1.4.0, loaded locally. Finger-up detection and gesture classification are written in the sketch.
-- `public/assets/` - pixel art: faces, single actions, 16 pair scenes, silhouettes, gestures, opening objects; `audio/` opening and ending music; `voice/` recorded lines.
+You need Node.js, a browser and a webcam.
 
-## Run locally
+1. Open a terminal in this folder.
+2. Install the libraries:
+   ```
+   npm install
+   ```
+3. Start the server:
+   ```
+   node server.js
+   ```
+4. Open http://localhost:3000/?room=test in two browser windows, one for each player.
 
-```
-npm install
-node server.js
-```
+**To play alone**, open http://localhost:3000/?solo=1
 
-Open `http://localhost:3000/?room=test` in two windows (the first is the boy, the second the girl). Keyboard 1 2 3 stand in for gestures, 5 sends, P pauses both screens, R restarts.
+**Keys:** 1, 2, 3 = play without a webcam. P = pause. R = restart.
 
-## Deployment
+## Files
 
-Tencent Cloud Lighthouse (Frankfurt), Node 20, systemd user service `p1`, Caddy reverse proxy for HTTPS (the webcam needs HTTPS).
+| Folder or file | What is inside |
+|---|---|
+| `server.js` | The server that connects two players |
+| `public/sketch_v6.js` | The main code |
+| `public/lines.json` | The words on the screen |
+| `public/assets/scenes` | The story scenes. I drew 04, 06, 11 and 12, the background of 07, and edited the background of 09 |
+| `public/assets` | Other pictures, music and voices |
+| `docs` | Demo video, photos and screenshots |
+| `package.json` | The list of libraries |
+| `my_drawings` | Screenshots of my drawings and layers in Procreate |
 
-## Credits and AI use
+## Required software
 
-Faces, hand gestures, single-figure actions, the 16 pair scenes and the silhouettes are hand-drawn pixel art by Yi Han in Piskel. Backgrounds of the nine scenes were painted by Wanning (project partner). The eight opening objects and the background of scene 9 (the moving truck) started from AI-generated images (Jimeng) that were then reduced to the pixel palette and edited. Music: see `assets/audio`. Code: p5.js, ml5.js and Socket.io are public libraries. The server (`server.js`) and some parts of the sketch were written with an AI assistant (Claude); I could not write these myself, and I went through them afterwards to understand what each part does. The idea, the rules of the game, the timings, the gestures, all the text and every decision are mine.
+1. Node.js
+2. Express and Socket.io (`npm install` gets them)
+3. p5.js and ml5.js (already in the `public` folder)
 
-## Version history
+## How we used AI
 
-- v1 (10-22) single-machine flow prototype, four icons and a face.
-- v5 (10-25) Socket.io rooms, opening picture book, memory bank of 16 cells.
-- v7 (10-28) after Boyd's reply: all pre-written, no typing, nine-scene story.
-- v18 (11-01) ml5 handPose, local model, rounds sped up.
-- v21 (11-02) frozen for the crit: sound effects, looser gesture rules, countdown fix.
-- v22 and v23 (11-03) pause key, faster page flips, click to skip the book.
-- v24 and v25 (8 November, after the crit): on the last page the open hand means leave a memory; the player writes one childhood memory of their own, it is kept in memories.json, and the end page shows the pages other people have left. The first visitor is the boy or the girl at random.
-- v26 (24 November): after Boyd's crit comment that one boy and one girl is a gender default, a new page lets each player choose a boy or a girl with a hand held to the left or right. Two boys or two girls now get a second face each (three expressions) and one full scene each (13 and 14); pairs that are not drawn yet show a question mark. Playing alone, the computer takes the other one. The second faces and the two new scenes started from AI-generated drafts (Jimeng, Gemini) and were then reduced to the pixel palette and filled in Piskel by Yi Han. The lines of scenes 13 and 14 are placeholders and will be rewritten.
+1. **My drawings:** At the start, I used ChatGPT to make some first draft pictures, to see how the scenes could look. Then I drew the scenes myself in Procreate.
+2. **The "girl leaves" scene (09):** Yi Han made the first background with an AI tool (Jimeng). Then I edited it in Procreate.
+3. **Code (Yi Han):** Claude helped with the server and some parts of the main code.
+4. **Pictures (Yi Han):** Some pictures started from AI images, and he edited them by hand. These are the objects in the opening book, and the second faces and two extra scenes (13 and 14).
